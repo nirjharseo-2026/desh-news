@@ -2,6 +2,11 @@
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>দেশ নিউজ</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#006a4e">
 <meta name="robots" content="noindex">
 <meta name="description" content="বাংলাদেশের গুরুত্বপূর্ণ খবর, অর্থনীতি ও প্রযুক্তি, বাংলা ও ইংরেজিতে">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,17 +15,18 @@
 :root{--head:"Noto Serif Bengali","Source Serif 4",serif;--text:"Noto Sans Bengali","Source Sans 3",sans-serif}
 :root[lang=en]{--head:"Source Serif 4","Noto Serif Bengali",Georgia,serif;--text:"Source Sans 3","Noto Sans Bengali",sans-serif}
 :root{color-scheme:only light;
---bg:#fff;--ink:#111;--soft:#595959;--line:#d6d6d6;
---title:#0d3320}
+--bg:#fff;--ink:#111;--soft:#595959;--line:#d6d6d6}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 var(--text);overflow-x:clip}
 h1,h2,h3{font-family:var(--head);margin:0;text-wrap:balance}
 .in{max-width:1160px;margin:auto;padding-inline:max(18px,3vw)}
-header{position:relative;height:clamp(250px,31vw,440px);overflow:hidden;background:#f1dcae}
-header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 72%}
-header .in{position:relative;padding-top:clamp(18px,2vw,24px)}
-h1{font-size:clamp(38px,6vw,62px);line-height:1.2;font-weight:800;color:var(--title)}
-#date{margin:6px 0 0;font-weight:600;color:var(--title)}
+header{position:relative;height:clamp(180px,24vw,300px);overflow:hidden;background:#1d3a3a}
+header .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 48%}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgb(0 20 18/.78),rgb(0 20 18/.45) 45%,rgb(0 20 18/.08) 80%)}
+header .in{position:relative;z-index:1;padding-top:clamp(18px,2vw,26px)}
+h1{display:flex;align-items:center;gap:12px;font-size:clamp(32px,5vw,54px);line-height:1.2;font-weight:800;color:#fff}
+h1 img{width:1.25em;height:1.25em;flex:none}
+#date{margin:10px 0 0;font-weight:600;color:#fff}
 #date span{display:inline-block}#date span+span::before{content:'|';margin:0 8px 0 4px;font-weight:400}
 nav{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2}
 nav .in{display:flex;gap:24px;overflow-x:auto}
@@ -30,7 +36,7 @@ html{scroll-padding-top:64px}
 #upd{margin:0 0 14px;font-size:15px;color:var(--soft)}
 button{flex:none;font:600 16px/1 var(--text);color:var(--ink);background:none;border:1px solid var(--line);border-radius:4px;min-height:44px;padding:4px 14px;cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-#lang{float:right;background:#fff;color:#111;border-color:#111}
+#lang{float:right;display:flex;align-items:center;gap:7px;background:#fff;color:#111;border-color:#111}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 main>.in{padding-block:26px 40px}
 .cat{font-size:15px;font-weight:600;color:var(--soft);margin:0}
@@ -51,15 +57,15 @@ h3{font-size:22px;line-height:1.42;font-weight:700;margin-top:4px}
 .more>.in{border-top:3px solid var(--ink);padding-inline:0;padding-block:18px 40px;width:calc(100% - 2*max(18px,3vw));max-width:calc(1160px - 2*max(18px,3vw))}
 .more h2{font-size:clamp(26px,3.6vw,36px);line-height:1.35}
 :root[lang=en] body{font-size:18px;line-height:1.6}
-:root[lang=en] h1{font-size:clamp(42px,6.4vw,68px);line-height:1.1}
+:root[lang=en] h1{font-size:clamp(33px,5.2vw,58px)}
 :root[lang=en] #main>article h2{font-size:clamp(32px,4.8vw,52px);line-height:1.12}
 :root[lang=en] h3{font-size:25px;line-height:1.24}
 :root[lang=en] #main>article p:not(.cat,.src){font-size:clamp(18px,2vw,21px)}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}footer .in{padding-block:20px 36px}
 @media(max-width:680px){#date span{display:block}#date span+span::before{content:none}nav{position:static}nav .in{flex-wrap:wrap;gap:0 16px;padding-block:4px}nav a{font-size:15px}html{scroll-padding-top:8px}.grid{grid-template-columns:minmax(0,1fr)}</style></head><body>
 <header>
-<img src="/hero.webp" width="2400" height="720" alt="ভোরের নদীতে শাপলা, কাশফুল, নারকেল গাছ আর গ্রামের ঘর">
-<div class="in"><button type="button" id="lang"></button><h1 data-t="name">দেশ নিউজ</h1><p id="date"></p></div>
+<img class="photo" src="https://cosmosgroup.sgp1.digitaloceanspaces.com/news/y8eC0WBzPEEVyKIGGjcM3zKIgirEYLTLvioF3GaP.jpeg" width="1200" height="630" alt="পাহাড়ি বনের মাঝে বয়ে চলা নদী, পাথর আর একটা নৌকা" onerror="this.onerror=null;this.src='/hero.webp'">
+<div class="in"><button type="button" id="lang"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c3 2.7 4.2 5.7 4.2 9.2s-1.2 6.5-4.2 9.2c-3-2.7-4.2-5.7-4.2-9.2s1.2-6.5 4.2-9.2z"/></svg><span></span></button><h1><img src="/logo.svg" width="64" height="64" alt=""><span data-t="name">দেশ নিউজ</span></h1><p id="date"></p></div>
 </header>
 <nav aria-label="বিভাগ"><div class="in"><a href="#main" data-t="main">প্রধান খবর</a><a href="#economy" data-t="economy">দেশের অর্থনীতি</a><a href="#world" data-t="world">আন্তর্জাতিক অর্থনীতি</a><a href="#tech-bd" data-t="nbd">বাংলাদেশের টেক</a><a href="#tech-world" data-t="nintl">আন্তর্জাতিক টেক</a></div></nav>
 <main>
@@ -91,7 +97,7 @@ let n=(today-Date.UTC(start,3,14))/864e5,m=0;for(const len of[31,31,31,31,31,31,
 const s=`${n+1} ${BM[lang][m]} ${start-593}`;return lang==='en'?s:`${s.replace(/\d/g,x=>'০১২৩৪৫৬৭৮৯'[x])} বঙ্গাব্দ`};
 const story=(s,h)=>{const l=s.lang===lang?'':` lang="${esc(s.lang)}"`;return`<article>${l&&L[lang].tag?`<p class="cat">${L[lang].tag}</p>`:''}<${h}${l}>${esc(s.title)}</${h}>${s.body?`<p${l}>${esc(s.body)}</p>`:''}<p class="src">${s.sources.filter(x=>/^https:\/\//.test(x.url)).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(lang==='en'?x.name_en:x.name)}</a>`).join('')}<span>${esc(when(s.time))}</span></p></article>`};
 const show=()=>{const l=L[lang];
-document.documentElement.lang=lang;document.title=l.name;$('lang').textContent=l.other;$('lang').lang=lang==='en'?'bn':'en';
+document.documentElement.lang=lang;document.title=l.name;$('lang').lastElementChild.textContent=l.other;$('lang').lang=lang==='en'?'bn':'en';
 for(const e of document.querySelectorAll('[data-t]'))e.textContent=l[e.dataset.t];
 $('date').innerHTML=`<span>${esc(fmt(Date.now(),{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</span> <span>${esc(bangla(Date.now()))}</span>`;$('foot').textContent=l.foot;
 if(!data?.news){if(stale)$('upd').textContent=l.fail;return}
