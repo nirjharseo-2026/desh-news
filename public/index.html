@@ -24,14 +24,17 @@ header{position:relative;height:clamp(180px,24vw,300px);overflow:hidden;backgrou
 header .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 48%}
 header::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgb(0 20 18/.78),rgb(0 20 18/.45) 45%,rgb(0 20 18/.08) 80%)}
 header .in{position:relative;z-index:1;padding-top:clamp(18px,2vw,26px)}
-h1{display:flex;align-items:center;gap:12px;font-size:clamp(32px,5vw,54px);line-height:1.2;font-weight:800;color:#fff}
+h1 a{display:inline-flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.2;font-weight:800;color:#fff}
 h1 img{width:1.25em;height:1.25em;flex:none}
 #date{margin:10px 0 0;font-weight:600;color:#fff}
 #date span{display:inline-block}#date span+span::before{content:'|';margin:0 8px 0 4px;font-weight:400}
 nav{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2}
 nav .in{display:flex;gap:24px;overflow-x:auto}
 nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:9px 0;min-height:46px}
-nav a:hover{color:var(--ink)}
+nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+nav a[aria-current]{box-shadow:inset 0 -3px var(--ink)}
+#page{font-size:clamp(28px,4vw,40px);line-height:1.3;margin-bottom:2px}
 html{scroll-padding-top:64px}
 #upd{margin:0 0 14px;font-size:15px;color:var(--soft)}
 button{flex:none;font:600 16px/1 var(--text);color:var(--ink);background:none;border:1px solid var(--line);border-radius:4px;min-height:44px;padding:4px 14px;cursor:pointer}
@@ -72,11 +75,11 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}footer 
 @media(max-width:680px){#date span{display:block}#date span+span::before{content:none}nav{position:static}nav .in{flex-wrap:wrap;gap:0 16px;padding-block:4px}nav a{font-size:15px}html{scroll-padding-top:8px}.grid{grid-template-columns:minmax(0,1fr)}</style></head><body>
 <header>
 <img class="photo" src="https://cosmosgroup.sgp1.digitaloceanspaces.com/news/y8eC0WBzPEEVyKIGGjcM3zKIgirEYLTLvioF3GaP.jpeg" width="1200" height="630" alt="পাহাড়ি বনের মাঝে বয়ে চলা নদী, পাথর আর একটা নৌকা" onerror="this.onerror=null;this.src='/hero.webp'">
-<div class="in"><button type="button" id="lang"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c3 2.7 4.2 5.7 4.2 9.2s-1.2 6.5-4.2 9.2c-3-2.7-4.2-5.7-4.2-9.2s1.2-6.5 4.2-9.2z"/></svg><span></span></button><h1><img src="/logo.svg" width="64" height="64" alt=""><span data-t="name">দেশ নিউজ</span></h1><p id="date"></p></div>
+<div class="in"><button type="button" id="lang"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c3 2.7 4.2 5.7 4.2 9.2s-1.2 6.5-4.2 9.2c-3-2.7-4.2-5.7-4.2-9.2s1.2-6.5 4.2-9.2z"/></svg><span></span></button><h1><a href="/"><img src="/logo.svg" width="64" height="64" alt=""><span data-t="name">দেশ নিউজ</span></a></h1><p id="date"></p></div>
 </header>
-<nav aria-label="বিভাগ"><div class="in"><a href="#main" data-t="main">প্রধান খবর</a><a href="#economy" data-t="economy">দেশের অর্থনীতি</a><a href="#world" data-t="world">আন্তর্জাতিক অর্থনীতি</a><a href="#tech-bd" data-t="nbd">বাংলাদেশের টেক</a><a href="#tech-world" data-t="nintl">আন্তর্জাতিক টেক</a></div></nav>
+<nav aria-label="বিভাগ"><div class="in"><a class="sub" href="/" data-t="home">সব খবর</a><a href="#main" data-t="main">প্রধান খবর</a><a href="#economy" data-t="economy">দেশের অর্থনীতি</a><a href="#world" data-t="world">আন্তর্জাতিক অর্থনীতি</a><a href="#tech-bd" data-t="nbd">বাংলাদেশের টেক</a><a href="#tech-world" data-t="nintl">আন্তর্জাতিক টেক</a><a href="/bangladesh-aviation" data-t="avbd">বাংলাদেশ এভিয়েশন</a><a href="/world-aviation" data-t="avworld">বিশ্ব এভিয়েশন</a></div></nav>
 <main>
-<div class="in"><p id="upd" role="status">খবর আনা হচ্ছে…</p><section id="main" aria-label="প্রধান খবর"></section></div>
+<div class="in"><h2 id="page" hidden></h2><p id="upd" role="status">খবর আনা হচ্ছে…</p><section id="main" aria-label="প্রধান খবর"></section></div>
 <section id="economy"><div class="in"><h2 data-t="economy">দেশের অর্থনীতি</h2></div></section>
 <div class="in" style="padding-top:0"><div class="grid" id="eco"></div></div>
 <section class="more" id="world"><div class="in"><h2 data-t="world">আন্তর্জাতিক অর্থনীতি</h2><div class="grid" id="wld"></div></div></section>
@@ -85,11 +88,16 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}footer 
 </main>
 <footer><div class="in" id="foot"></div></footer>
 <script>{
-const $=i=>document.getElementById(i),EVERY=15*60e3,KEY='desh-news';
+const $=i=>document.getElementById(i),EVERY=15*60e3;
+// The aviation pages share this file; the address decides which one is shown.
+const AV={'/bangladesh-aviation':['bd','avbd'],'/world-aviation':['world','avworld']}[location.pathname.replace(/\/$/,'')];
+const API=AV?'/api/aviation':'/api/news',KEY=AV?'desh-aviation':'desh-news';
+for(const a of document.querySelectorAll('nav a')){const h=a.getAttribute('href');if(AV?h[0]==='#':h==='/')a.remove();else if(AV&&h===location.pathname.replace(/\/$/,''))a.setAttribute('aria-current','page')}
+if(AV){$('page').hidden=false;$('page').dataset.t=AV[1];for(const id of['economy','world','tech-bd','tech-world'])$(id).hidden=true;$('eco').parentElement.hidden=true}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const L={
-bn:{loc:'bn-BD',other:'English',name:'দেশ নিউজ',main:'প্রধান খবর',economy:'দেশের অর্থনীতি',world:'আন্তর্জাতিক অর্থনীতি',nbd:'বাংলাদেশের টেক',nintl:'আন্তর্জাতিক টেক',tbd:'বাংলাদেশের টেক নিউজ',tintl:'আন্তর্জাতিক টেক নিউজ',upd:'সর্বশেষ আপডেট: ',old:'নতুন খবর আনা যায়নি, আগেরটা দেখাচ্ছে। ',fail:'এখন খবর আনা যাচ্ছে না। একটু পরে পেজটা রিফ্রেশ করুন।',tag:'ইংরেজি খবর',foot:'পুরো খবর পড়তে সংবাদমাধ্যমের নামে চাপ দিন। শিরোনাম ও সারাংশ সংবাদমাধ্যমগুলোর নিজস্ব ফিড থেকে নেওয়া।'},
-en:{loc:'en-GB',other:'বাংলা',name:'Desh News',main:'Top stories',economy:'Bangladesh economy',world:'World economy',nbd:'Bangladesh tech',nintl:'World tech',tbd:'Bangladesh tech news',tintl:'World tech news',upd:'Last updated: ',old:'Could not fetch new stories; showing the last ones. ',fail:'News is unavailable right now. Please refresh the page shortly.',tag:'',foot:"Tap a newspaper's name to read its full story. Headlines and summaries come from the newspapers' own feeds."}};
+bn:{loc:'bn-BD',other:'English',name:'দেশ নিউজ',home:'সব খবর',avbd:'বাংলাদেশ এভিয়েশন',avworld:'বিশ্ব এভিয়েশন',none:'এই মুহূর্তে এ বিভাগে নতুন খবর নেই।',main:'প্রধান খবর',economy:'দেশের অর্থনীতি',world:'আন্তর্জাতিক অর্থনীতি',nbd:'বাংলাদেশের টেক',nintl:'আন্তর্জাতিক টেক',tbd:'বাংলাদেশের টেক নিউজ',tintl:'আন্তর্জাতিক টেক নিউজ',upd:'সর্বশেষ আপডেট: ',old:'নতুন খবর আনা যায়নি, আগেরটা দেখাচ্ছে। ',fail:'এখন খবর আনা যাচ্ছে না। একটু পরে পেজটা রিফ্রেশ করুন।',tag:'ইংরেজি খবর',foot:'পুরো খবর পড়তে সংবাদমাধ্যমের নামে চাপ দিন। শিরোনাম ও সারাংশ সংবাদমাধ্যমগুলোর নিজস্ব ফিড থেকে নেওয়া।'},
+en:{loc:'en-GB',other:'বাংলা',name:'Desh News',home:'All news',avbd:'Bangladesh aviation',avworld:'World aviation',none:'No new stories in this section right now.',main:'Top stories',economy:'Bangladesh economy',world:'World economy',nbd:'Bangladesh tech',nintl:'World tech',tbd:'Bangladesh tech news',tintl:'World tech news',upd:'Last updated: ',old:'Could not fetch new stories; showing the last ones. ',fail:'News is unavailable right now. Please refresh the page shortly.',tag:'',foot:"Tap a newspaper's name to read its full story. Headlines and summaries come from the newspapers' own feeds."}};
 let lang='bn',data=null,stale=false,busy=false;
 try{if(localStorage.getItem('desh-lang')==='en')lang='en';data=JSON.parse(localStorage.getItem(KEY))}catch{}
 const fmt=(t,o)=>new Intl.DateTimeFormat(L[lang].loc,{timeZone:'Asia/Dhaka',...o}).format(t);
@@ -104,16 +112,16 @@ let n=(today-Date.UTC(start,3,14))/864e5,m=0;for(const len of[31,31,31,31,31,31,
 const s=`${n+1} ${BM[lang][m]} ${start-593}`;return lang==='en'?s:`${s.replace(/\d/g,x=>'০১২৩৪৫৬৭৮৯'[x])} বঙ্গাব্দ`};
 const story=(s,h)=>{const l=s.lang===lang?'':` lang="${esc(s.lang)}"`;return`<article>${l&&L[lang].tag?`<p class="cat">${L[lang].tag}</p>`:''}<${h}${l}>${esc(s.title)}</${h}>${s.body?`<p${l}>${esc(s.body)}</p>`:''}<p class="src">${s.sources.filter(x=>/^https:\/\//.test(x.url)).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(lang==='en'?x.name_en:x.name)}</a>`).join('')}<span>${esc(when(s.time))}</span></p></article>`};
 const show=()=>{const l=L[lang];
-document.documentElement.lang=lang;document.title=l.name;$('lang').lastElementChild.textContent=l.other;$('lang').lang=lang==='en'?'bn':'en';
+document.documentElement.lang=lang;document.title=AV?`${l[AV[1]]} | ${l.name}`:l.name;$('lang').lastElementChild.textContent=l.other;$('lang').lang=lang==='en'?'bn':'en';
 for(const e of document.querySelectorAll('[data-t]'))e.textContent=l[e.dataset.t];
 $('date').innerHTML=`<span>${esc(fmt(Date.now(),{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</span> <span>${esc(bangla(Date.now()))}</span>`;$('foot').textContent=l.foot;
 if(!data?.news){if(stale)$('upd').textContent=l.fail;return}
-const d=data.news[lang];
+const d=AV?{main:data.news[lang][AV[0]]}:data.news[lang];
 $('upd').textContent=(stale?l.old:'')+l.upd+when(data.updated);
-$('main').innerHTML=d.main.length?story(d.main[0],'h2')+`<div class="grid">${d.main.slice(1).map(s=>story(s,'h3')).join('')}</div>`:'';
-for(const[id,box,list]of[['main','',d.main],['economy','eco',d.economy],['world','wld',d.world],['tech-bd','tbd',d.techBd],['tech-world','tin',d.techWorld]]){
+$('main').innerHTML=d.main.length?story(d.main[0],'h2')+`<div class="grid">${d.main.slice(1).map(s=>story(s,'h3')).join('')}</div>`:`<p>${l.none}</p>`;
+if(!AV)for(const[id,box,list]of[['main','',d.main],['economy','eco',d.economy],['world','wld',d.world],['tech-bd','tbd',d.techBd],['tech-world','tin',d.techWorld]]){
 $(id).hidden=document.querySelector(`nav a[href="#${id}"]`).hidden=!list.length;if(box)$(box).innerHTML=list.map(s=>story(s,'h3')).join('')}};
-const load=async()=>{if(busy)return;busy=true;try{const r=await fetch('/api/news');if(!r.ok)throw 0;data=await r.json();stale=false;try{localStorage.setItem(KEY,JSON.stringify(data))}catch{}}catch{stale=true}busy=false;show()};
+const load=async()=>{if(busy)return;busy=true;try{const r=await fetch(API);if(!r.ok)throw 0;data=await r.json();stale=false;try{localStorage.setItem(KEY,JSON.stringify(data))}catch{}}catch{stale=true}busy=false;show()};
 // Fonts for both languages load up front, so switching never flashes a stand-in font.
 const FONTS={bn:['700 1em "Noto Serif Bengali"','400 1em "Noto Sans Bengali"','600 1em "Noto Sans Bengali"'],en:['700 1em "Source Serif 4"','400 1em "Source Sans 3"','600 1em "Source Sans 3"']};
 const fonts=l=>Promise.all(FONTS[l].map(f=>document.fonts.load(f,l==='bn'?'দেশ':'Desh'))).catch(()=>{});

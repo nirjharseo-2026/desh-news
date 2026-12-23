@@ -46,3 +46,7 @@ test('one event in several papers is one story, placed first', () => {
   assert.equal(bn.main[0].body, 'সারাংশ');
 });
 test('old stories are dropped', () => assert.equal(edition(parseFeed(item('An old national headline', 'https://www.dhakatribune.com/bangladesh/1/a', 'Mon, 01 Jun 2026 10:43:08 +0000'), f('pa-en')), now).en.main.length, 0));
+test('WordPress footers are removed from the excerpt', () => {
+  const [s] = parseFeed(item('Helicopter crashes in mountains', 'https://www.aerotime.aero/articles/a', at, '<p>All three on board died.…</p><p>The post Helicopter crashes in mountains appeared first on AeroTime.</p>'), f('pa-en'));
+  assert.equal(s.body, 'All three on board died…');
+});
