@@ -41,5 +41,6 @@
       "source": "/world-aviation",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "trailingSlash": false
 }
