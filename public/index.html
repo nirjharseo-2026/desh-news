@@ -21,6 +21,7 @@ header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;obj
 header .in{position:relative;padding-top:clamp(18px,2vw,24px)}
 h1{font-size:clamp(38px,6vw,62px);line-height:1.2;font-weight:800;color:var(--title)}
 #date{margin:6px 0 0;font-weight:600;color:var(--title)}
+#date span{display:inline-block}#date span+span::before{content:'|';margin:0 8px 0 4px;font-weight:400}
 nav{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2}
 nav .in{display:flex;gap:24px;overflow-x:auto}
 nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:9px 0;min-height:46px}
@@ -55,7 +56,7 @@ h3{font-size:22px;line-height:1.42;font-weight:700;margin-top:4px}
 :root[lang=en] h3{font-size:25px;line-height:1.24}
 :root[lang=en] #main>article p:not(.cat,.src){font-size:clamp(18px,2vw,21px)}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}footer .in{padding-block:20px 36px}
-@media(max-width:680px){nav{position:static}nav .in{flex-wrap:wrap;gap:0 16px;padding-block:4px}nav a{font-size:15px}html{scroll-padding-top:8px}.grid{grid-template-columns:minmax(0,1fr)}</style></head><body>
+@media(max-width:680px){#date span{display:block}#date span+span::before{content:none}nav{position:static}nav .in{flex-wrap:wrap;gap:0 16px;padding-block:4px}nav a{font-size:15px}html{scroll-padding-top:8px}.grid{grid-template-columns:minmax(0,1fr)}</style></head><body>
 <header>
 <img src="/hero.webp" width="2400" height="720" alt="ভোরের নদীতে শাপলা, কাশফুল, নারকেল গাছ আর গ্রামের ঘর">
 <div class="in"><button type="button" id="lang"></button><h1 data-t="name">দেশ নিউজ</h1><p id="date"></p></div>
@@ -82,11 +83,17 @@ const fmt=(t,o)=>new Intl.DateTimeFormat(L[lang].loc,{timeZone:'Asia/Dhaka',...o
 const part=h=>h<4?'রাত':h<6?'ভোর':h<12?'সকাল':h<15?'দুপুর':h<18?'বিকেল':h<20?'সন্ধ্যা':'রাত';
 const when=t=>{const d=new Date(+t+6*3600e3),h=d.getUTCHours(),m=String(d.getUTCMinutes()).padStart(2,'0'),day=fmt(t,{day:'numeric',month:'long'});
 return lang==='en'?`${day}, ${h%12||12}:${m} ${h<12?'am':'pm'}`:`${day}, ${part(h)} ${`${h%12||12}:${m}`.replace(/\d/g,x=>'০১২৩৪৫৬৭৮৯'[x])}`};
+// Bangladesh's official Bangla calendar (2019 revision): the year starts on 14 April, in Dhaka time.
+const BM={bn:'বৈশাখ জ্যৈষ্ঠ আষাঢ় শ্রাবণ ভাদ্র আশ্বিন কার্তিক অগ্রহায়ণ পৌষ মাঘ ফাল্গুন চৈত্র'.split(' '),en:'Boishakh Joishtho Asharh Srabon Bhadro Ashwin Kartik Ogrohayon Poush Magh Falgun Choitro'.split(' ')};
+const bangla=t=>{const d=new Date(+t+6*3600e3),y=d.getUTCFullYear(),today=Date.UTC(y,d.getUTCMonth(),d.getUTCDate());
+const start=today>=Date.UTC(y,3,14)?y:y-1,leap=new Date(Date.UTC(start+1,1,29)).getUTCMonth()===1;
+let n=(today-Date.UTC(start,3,14))/864e5,m=0;for(const len of[31,31,31,31,31,31,30,30,30,30,leap?30:29,30]){if(n<len)break;n-=len;m++}
+const s=`${n+1} ${BM[lang][m]} ${start-593}`;return lang==='en'?s:`${s.replace(/\d/g,x=>'০১২৩৪৫৬৭৮৯'[x])} বঙ্গাব্দ`};
 const story=(s,h)=>{const l=s.lang===lang?'':` lang="${esc(s.lang)}"`;return`<article>${l&&L[lang].tag?`<p class="cat">${L[lang].tag}</p>`:''}<${h}${l}>${esc(s.title)}</${h}>${s.body?`<p${l}>${esc(s.body)}</p>`:''}<p class="src">${s.sources.filter(x=>/^https:\/\//.test(x.url)).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(lang==='en'?x.name_en:x.name)}</a>`).join('')}<span>${esc(when(s.time))}</span></p></article>`};
 const show=()=>{const l=L[lang];
 document.documentElement.lang=lang;document.title=l.name;$('lang').textContent=l.other;$('lang').lang=lang==='en'?'bn':'en';
 for(const e of document.querySelectorAll('[data-t]'))e.textContent=l[e.dataset.t];
-$('date').textContent=fmt(Date.now(),{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('foot').textContent=l.foot;
+$('date').innerHTML=`<span>${esc(fmt(Date.now(),{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</span> <span>${esc(bangla(Date.now()))}</span>`;$('foot').textContent=l.foot;
 if(!data?.news){if(stale)$('upd').textContent=l.fail;return}
 const d=data.news[lang];
 $('upd').textContent=(stale?l.old:'')+l.upd+when(data.updated);
