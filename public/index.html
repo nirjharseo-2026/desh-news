@@ -37,6 +37,13 @@ html{scroll-padding-top:64px}
 button{flex:none;font:600 16px/1 var(--text);color:var(--ink);background:none;border:1px solid var(--line);border-radius:4px;min-height:44px;padding:4px 14px;cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 #lang{float:right;display:flex;align-items:center;gap:7px;background:#fff;color:#111;border-color:#111}
+#lang{min-width:112px;justify-content:center;transition:background .15s}
+#lang:active{background:#e9e9e9}
+#lang svg{transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+main,nav,footer,h1 span,#date{transition:opacity .15s}
+.fade :is(main,nav,footer,h1 span,#date){opacity:0}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:ease-in-out}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 main>.in{padding-block:26px 40px}
 .cat{font-size:15px;font-weight:600;color:var(--soft);margin:0}
@@ -107,7 +114,26 @@ $('main').innerHTML=d.main.length?story(d.main[0],'h2')+`<div class="grid">${d.m
 for(const[id,box,list]of[['main','',d.main],['economy','eco',d.economy],['world','wld',d.world],['tech-bd','tbd',d.techBd],['tech-world','tin',d.techWorld]]){
 $(id).hidden=document.querySelector(`nav a[href="#${id}"]`).hidden=!list.length;if(box)$(box).innerHTML=list.map(s=>story(s,'h3')).join('')}};
 const load=async()=>{if(busy)return;busy=true;try{const r=await fetch('/api/news');if(!r.ok)throw 0;data=await r.json();stale=false;try{localStorage.setItem(KEY,JSON.stringify(data))}catch{}}catch{stale=true}busy=false;show()};
-$('lang').addEventListener('click',()=>{lang=lang==='en'?'bn':'en';try{localStorage.setItem('desh-lang',lang)}catch{}show()});
+// Fonts for both languages load up front, so switching never flashes a stand-in font.
+const FONTS={bn:['700 1em "Noto Serif Bengali"','400 1em "Noto Sans Bengali"','600 1em "Noto Sans Bengali"'],en:['700 1em "Source Serif 4"','400 1em "Source Sans 3"','600 1em "Source Sans 3"']};
+const fonts=l=>Promise.all(FONTS[l].map(f=>document.fonts.load(f,l==='bn'?'দেশ':'Desh'))).catch(()=>{});
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),calm=matchMedia('(prefers-reduced-motion:reduce)');
+// Headlines differ in length between languages, so keep the story being read where it is on screen.
+const swap=()=>{const top=a=>a.getBoundingClientRect().top,spot=()=>[...document.querySelectorAll('main section:not([hidden]),main>.in')];
+const near=scrollY>60?spot().filter(e=>top(e)<=innerHeight*.4).pop():null,id=near&&spot().indexOf(near);
+const box=near?.getBoundingClientRect(),part=box&&box.height?(innerHeight*.4-box.top)/box.height:0;
+show();if(near){const now=spot()[id]?.getBoundingClientRect();if(now)scrollBy({top:now.top+part*now.height-innerHeight*.4,behavior:'instant'})}};
+let turn=0,switching=false;
+$('lang').addEventListener('click',async()=>{if(switching)return;switching=true;
+try{const next=lang==='en'?'bn':'en';
+if(!calm.matches)$('lang').firstElementChild.style.transform=`rotate(${turn+=180}deg)`;
+await Promise.race([fonts(next),wait(400)]);
+lang=next;try{localStorage.setItem('desh-lang',lang)}catch{}
+if(calm.matches)swap();
+else if(document.startViewTransition)await document.startViewTransition(swap).finished;
+else{document.body.classList.add('fade');await wait(150);swap();document.body.classList.remove('fade')}}
+catch{}finally{switching=false}});
+addEventListener('load',()=>{fonts('bn');fonts('en')});
 setInterval(load,EVERY);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(data?.updated||0)>EVERY)load()});
 show();load()}
