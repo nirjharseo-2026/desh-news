@@ -40,9 +40,9 @@ button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:va
 #lang{min-width:112px;justify-content:center;transition:background .15s}
 #lang:active{background:#e9e9e9}
 #lang svg{transition:transform .45s cubic-bezier(.3,.7,.3,1)}
-main,nav,footer,h1 span,#date{transition:opacity .15s}
-.fade :is(main,nav,footer,h1 span,#date){opacity:0}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:ease-in-out}
+/* Text fades out, changes, then fades in; the photo and logo stay still. */
+:is(main,nav,footer) .in,h1 span,#date,#lang span{transition:opacity .22s ease-out}
+.fade :is(main .in,nav .in,footer .in,h1 span,#date,#lang span){opacity:0;transition:opacity .12s ease-in}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 main>.in{padding-block:26px 40px}
@@ -130,8 +130,7 @@ if(!calm.matches)$('lang').firstElementChild.style.transform=`rotate(${turn+=180
 await Promise.race([fonts(next),wait(400)]);
 lang=next;try{localStorage.setItem('desh-lang',lang)}catch{}
 if(calm.matches)swap();
-else if(document.startViewTransition)await document.startViewTransition(swap).finished;
-else{document.body.classList.add('fade');await wait(150);swap();document.body.classList.remove('fade')}}
+else{document.body.classList.add('fade');await wait(130);swap();document.body.classList.remove('fade');await wait(220)}}
 catch{}finally{switching=false}});
 addEventListener('load',()=>{fonts('bn');fonts('en')});
 setInterval(load,EVERY);
